@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Academia</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+<!-- ACCESO -->
+<section id="login" class="login-container">
+    <div class="login-box">
+        <h1>MI ACADEMIA</h1>
+        <p>Aprende programación desde cero</p>
+
+        <input id="usuario" placeholder="Nombre de usuario">
+        <input id="password" type="password" placeholder="Contraseña">
+
+        <button onclick="iniciarSesion()">Iniciar sesión</button>
+        <button class="secondary" onclick="registrarse()">Crear cuenta</button>
+        <p id="mensaje"></p>
+    </div>
+</section>
+
+<!-- APLICACION -->
+<div id="app" class="oculto">
+
+    <aside class="sidebar">
+        <h2>MI ACADEMIA</h2>
+
+        <button onclick="mostrarPagina('inicio')">🏠 Inicio</button>
+        <button onclick="mostrarCursos()">📚 Cursos</button>
+        <button onclick="mostrarPagina('progreso')">📊 Mi progreso</button>
+        <button onclick="mostrarPagina('perfil')">👤 Mi perfil</button>
+
+        <button class="logout" onclick="cerrarSesion()">🚪 Cerrar sesión</button>
+    </aside>
+
+    <main>
+
+        <!-- INICIO -->
+        <section id="inicio" class="pagina">
+            <span class="etiqueta">TU ESPACIO DE APRENDIZAJE</span>
+            <h1>Bienvenido a tu academia</h1>
+            <h2 id="saludo"></h2>
+            <p>Aprende a programar desde cero y crea tus propias páginas web.</p>
+
+            <div class="bienvenida">
+                <h2>¿Preparado para empezar?</h2>
+                <p>Entra en nuestros cursos y aprende paso a paso.</p>
+                <button onclick="mostrarCursos()">Explorar cursos →</button>
+            </div>
+        </section>
+
+        <!-- LISTA DE CURSOS -->
+        <section id="cursos" class="pagina oculto">
+            <button class="volver" onclick="mostrarPagina('inicio')">← Inicio</button>
+            <h1>Todos los cursos</h1>
+            <p>Elige qué lenguaje quieres aprender.</p>
+
+            <div id="listaCursos" class="tarjetas"></div>
+        </section>
+
+        <!-- TEMARIO -->
+        <section id="temario" class="pagina oculto">
+            <button class="volver" onclick="mostrarCursos()">← Volver a cursos</button>
+            <h1 id="tituloTemario"></h1>
+            <p id="descripcionTemario"></p>
+
+            <div class="temario-layout">
+                <div id="listaLecciones" class="lista-lecciones"></div>
+                <div class="info-temario">
+                    <h2>¿Qué aprenderás?</h2>
+                    <p>Selecciona una lección para empezar a estudiar.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- LECCION -->
+        <section id="leccion" class="pagina oculto">
+            <button class="volver" onclick="volverTemario()">← Volver al temario</button>
+
+            <div class="leccion-contenido">
+                <span id="categoriaLeccion" class="etiqueta"></span>
+                <h1 id="tituloLeccion"></h1>
+
+                <h2>¿Qué es?</h2>
+                <p id="explicacionLeccion"></p>
+
+                <h2>¿Cómo se utiliza?</h2>
+                <p id="usoLeccion"></p>
+
+                <h2>Ejemplo de código</h2>
+                <pre><code id="codigoLeccion"></code></pre>
+
+                <h2>¿Qué hace este código?</h2>
+                <p id="resultadoLeccion"></p>
+
+                <h2>Tu ejercicio</h2>
+                <p id="ejercicioLeccion"></p>
+
+                <div class="acciones-leccion">
+                    <button onclick="completarLeccion()">Marcar como aprendida ✓</button>
+                    <button class="secondary" onclick="siguienteLeccion()">Siguiente lección →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROGRESO -->
+        <section id="progreso" class="pagina oculto">
+            <h1>Mi progreso</h1>
+            <p id="textoProgreso"></p>
+            <div class="barra"><div id="relleno"></div></div>
+            <p id="porcentaje"></p>
+        </section>
+
+        <!-- PERFIL -->
+        <section id="perfil" class="pagina oculto">
+            <h1>Mi perfil</h1>
+            <div class="tarjeta perfil">
+                <div class="avatar">👤</div>
+                <h2 id="nombrePerfil"></h2>
+                <p>Estudiante de programación</p>
+                <p id="cursosPerfil"></p>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
